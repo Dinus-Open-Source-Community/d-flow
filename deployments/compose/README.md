@@ -4,29 +4,32 @@ DFlow runs with **8 containers** (5 application services + 3 optional bundled in
 
 ## Quick Start
 
-1. **Prepare a deployment directory:**
+Use Bash, curl and Docker with the Compose plugin. Start in a dedicated directory on a host with access to the DFlow images on GHCR.
 
-   ```sh
-   mkdir d-flow && cd d-flow
-   curl -fsSLO https://raw.githubusercontent.com/akmmp241/d-flow/preview/deployments/compose/docker-compose.yml
-   curl -fsSLO https://raw.githubusercontent.com/akmmp241/d-flow/preview/deployments/compose/compose.tls.yml
-   curl -fsSLO https://raw.githubusercontent.com/akmmp241/d-flow/preview/deployments/compose/.env.example
-   curl -fsSLO https://raw.githubusercontent.com/akmmp241/d-flow/preview/scripts/dflow.sh
-   chmod +x dflow.sh
-   ```
+```sh
+mkdir d-flow && cd d-flow
+curl -fsSLO https://raw.githubusercontent.com/akmmp241/d-flow/preview/scripts/dflow.sh
+chmod +x dflow.sh
+./dflow.sh
+```
 
-2. **Initialize `.env` with generated random secrets:**
+1. Press Enter to **Install**. Enter the public URL or accept `http://localhost:8080`.
+2. Choose whether you use your own reverse proxy. The default is **yes** for HTTPS and **no** for HTTP. For your own proxy, choose a local upstream port (default `8080`).
+3. Confirm the directory and URL. The installer downloads missing Compose files and the environment template, then generates secrets in `.env`. It keeps existing files and never replaces an existing `.env`.
+4. Press Enter to **Start**, or choose **n** to configure a reverse proxy, TLS or external services first. Reopen `./dflow.sh` in the same directory to start later.
 
-   ```sh
-   ./dflow.sh init --app-url https://dflow.example.com
-   ```
+Start checks the web page and `/api/instances/` through the local HTTP port or the configured TLS URL. Behind a reverse proxy, verify public routing separately. If the image pull fails, check registry access and `DFLOW_VERSION`, then retry **Start** without regenerating secrets.
 
-3. **Start DFlow:**
+Run `./dflow.sh install` to skip the menu. Set `DFLOW_NO_ANIMATION=1` for a static banner or `NO_COLOR=1` to disable color. From a source checkout, run `cd deployments/compose && ../../scripts/dflow.sh` to use the bundled manifests.
 
-   ```sh
-   ./dflow.sh up
-   # or directly: docker compose up -d
-   ```
+### Non-interactive setup
+
+With the Compose files and `.env.example` already present, use the existing commands in scripts or CI.
+
+```sh
+./dflow.sh init --app-url https://dflow.example.com
+./dflow.sh up
+```
 
 DFlow listens on `http://localhost:8080` by default (`APP_PORT=8080`), ready to sit behind Nginx, Traefik, Caddy, Cloudflare Tunnel, Coolify, or Dokploy.
 
@@ -34,14 +37,30 @@ DFlow listens on `http://localhost:8080` by default (`APP_PORT=8080`), ready to 
 
 ## HTTPS / Reverse Proxy Modes
 
-### Behind an Existing Reverse Proxy (Default)
+### Behind your own reverse proxy
 
-Point your proxy (Nginx, Traefik, Cloudflare Tunnel, etc.) to `http://127.0.0.1:8080` and set:
+Choose **yes** in the installer or initialize a new deployment non-interactively.
+
+```sh
+./dflow.sh init --app-url https://dflow.example.com --reverse-proxy --port 8080
+./dflow.sh up
+```
+
+For an existing deployment, edit `.env` and run `./dflow.sh up` to apply changes. Disable the built-in TLS override by removing `COMPOSE_FILE` and `TLS_DOMAIN` if previously configured.
 
 ```env
 APP_URL=https://dflow.example.com
+APP_PORT=127.0.0.1:8080
 NUM_PROXIES=2
 ```
+
+Configure your reverse proxy to terminate HTTPS and forward all paths to `http://127.0.0.1:8080`. Preserve the public Host, forward the original scheme and client IP, and support WebSocket upgrades for `/live/`. Set the proxy upload limit to at least `FILE_SIZE_LIMIT`. The installer leaves ports 80 and 443 to your proxy.
+
+- **On the Docker host**, use the loopback upstream above.
+- **In another container**, join the proxy to the DFlow Compose network (normally `d-flow_default`) and use `http://web:80`. Loopback inside the proxy refers to that container.
+- **On another machine**, change `APP_PORT` to a private host binding such as `10.0.0.5:8080`, restrict access to your proxy and use that address as the upstream.
+
+`NUM_PROXIES=2` counts one external proxy and the bundled gateway. Adjust it for your actual chain. Verify the public URL and `/api/instances/` through your proxy after startup.
 
 CORS origins, Secure session/CSRF cookies, and HTTPS presigned storage URLs are derived automatically from `APP_URL`.
 

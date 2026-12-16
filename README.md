@@ -37,6 +37,15 @@ contributors.
 
 Deploy DFlow with Docker Compose (8 containers from 4 prebuilt images, single `.env` with 5 required variables, bundled or external PostgreSQL/Valkey/S3 via `COMPOSE_PROFILES`, and single-port HTTP `:8080` or optional Caddy Auto-TLS):
 
+Run the interactive installer in a new directory with Bash, curl and Docker Compose.
+
+```sh
+mkdir d-flow && cd d-flow
+curl -fsSLO https://raw.githubusercontent.com/akmmp241/d-flow/preview/scripts/dflow.sh
+chmod +x dflow.sh
+./dflow.sh
+```
+
 - **Docker Compose (recommended):** [deployments/compose/README.md](deployments/compose/README.md)
 - **All-In-One container (optional):** [deployments/aio/README.md](deployments/aio/README.md)
 - **Architecture & env design:** [docs/deployment-design.md](docs/deployment-design.md)
