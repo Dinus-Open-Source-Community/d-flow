@@ -4,8 +4,8 @@
 # See the LICENSE file for details.
 
 # DFlow self-hosting helper CLI.
-# Manages `.env` initialization (with isolated `d-flow-<random>` project suffix and
-# generated secrets), service lifecycle, upgrades, and database/storage backups.
+# Manages `.env` initialization (with generated secrets), service lifecycle,
+# upgrades, and database/storage backups.
 
 set -euo pipefail
 
@@ -19,7 +19,7 @@ usage() {
 DFlow CLI — Self-Hosting Helper
 
 Usage:
-  dflow.sh init [--app-url <url>] [--force]   Create .env with random suffix & secrets
+  dflow.sh init [--app-url <url>] [--force]   Create .env with generated secrets
   dflow.sh up                                 Start DFlow (docker compose up -d)
   dflow.sh down                               Stop and remove containers
   dflow.sh restart                            Restart services
@@ -97,9 +97,7 @@ cmd_init() {
         exit 1
     fi
 
-    local suffix project_name
-    suffix=$(rand_lower 6)
-    project_name="d-flow-${suffix}"
+    local project_name="d-flow"
 
     if [ -f ".env.example" ]; then
         cp ".env.example" "$ENV_FILE"

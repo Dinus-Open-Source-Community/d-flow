@@ -62,13 +62,12 @@ if [ -f "./.env" ] && [ "$FORCE" = false ]; then
     echo -e "${YELLOW}•${NC} Existing ./.env found (keeping current values; pass --force to regenerate)."
 else
     cp "./.env.example" "./.env"
-    suffix=$(rand_lower 6)
-    set_env_var "./.env" "COMPOSE_PROJECT_NAME" "d-flow-${suffix}"
+    set_env_var "./.env" "COMPOSE_PROJECT_NAME" "d-flow"
     set_env_var "./.env" "SECRET_KEY" "$(rand_lower 50)"
     set_env_var "./.env" "LIVE_SERVER_SECRET_KEY" "$(rand_alnum 40)"
     set_env_var "./.env" "POSTGRES_PASSWORD" "$(rand_alnum 24)"
     set_env_var "./.env" "STORAGE_SECRET_KEY" "$(rand_alnum 40)"
-    echo -e "${GREEN}✓${NC} Created ./.env with generated secrets (project: d-flow-${suffix})"
+    echo -e "${GREEN}✓${NC} Created ./.env with generated secrets (project: d-flow)"
 fi
 
 # Activate pnpm (version pinned in package.json) and install workspace dependencies

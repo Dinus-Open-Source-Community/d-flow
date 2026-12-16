@@ -15,7 +15,7 @@ DFlow runs with **8 containers** (5 application services + 3 optional bundled in
    chmod +x dflow.sh
    ```
 
-2. **Initialize `.env` with generated random secrets and an isolated project suffix (`d-flow-<random>`):**
+2. **Initialize `.env` with generated random secrets:**
 
    ```sh
    ./dflow.sh init --app-url https://dflow.example.com
