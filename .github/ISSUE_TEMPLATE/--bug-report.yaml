@@ -62,7 +62,6 @@ body:
       options:
         - Docker Compose
         - All-in-one Docker image
-        - Kubernetes
         - Local development
     validations:
       required: true
