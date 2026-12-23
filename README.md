@@ -48,6 +48,7 @@ chmod +x dflow.sh
 
 - **Docker Compose (recommended):** [deployments/compose/README.md](deployments/compose/README.md)
 - **All-In-One container (optional):** [deployments/aio/README.md](deployments/aio/README.md)
+- **Migrating from Plane CE:** [docs/migrating-from-plane.md](docs/migrating-from-plane.md)
 - **Architecture & env design:** [docs/deployment-design.md](docs/deployment-design.md)
 
 ## Development quick start
