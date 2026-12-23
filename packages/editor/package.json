@@ -1,6 +1,6 @@
 {
   "name": "@plane/editor",
-  "version": "1.5.1",
+  "version": "1.0.0",
   "private": true,
   "description": "Core Editor that powers DFlow",
   "keywords": [

@@ -22,7 +22,7 @@ SPECTACULAR_SETTINGS = {
         "name": "Doscom (Dinus Open Source Community)",
         "url": "https://github.com/Dinus-Open-Source-Community/d-flow",
     },
-    "VERSION": "1.5.1",
+    "VERSION": "1.0.0",
     "LICENSE": {
         "name": "GNU AGPLv3",
         "url": "https://github.com/Dinus-Open-Source-Community/d-flow/blob/preview/LICENSE.txt",

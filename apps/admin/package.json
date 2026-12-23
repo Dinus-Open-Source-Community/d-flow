@@ -1,6 +1,6 @@
 {
   "name": "admin",
-  "version": "1.5.1",
+  "version": "1.0.0",
   "private": true,
   "description": "Admin UI for DFlow",
   "license": "AGPL-3.0-only",

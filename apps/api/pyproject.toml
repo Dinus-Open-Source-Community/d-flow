@@ -1,6 +1,6 @@
 [project]
 name = "d-flow-api"
-version = "1.5.1"
+version = "1.0.0"
 description = "DFlow API — simplicity-first open-source project management by Doscom (Dinus Open Source Community)"
 license = "AGPL-3.0-only"
 requires-python = ">=3.12,<3.13"
