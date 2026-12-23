@@ -58,14 +58,14 @@ RUN pip install --no-cache-dir supervisor && \
     rm -rf /usr/local/lib/python3.12/site-packages/pip \
            /usr/local/lib/python3.12/site-packages/pip-*.dist-info \
            /usr/local/bin/pip /usr/local/bin/pip3 /usr/local/bin/pip3.12 && \
-    mkdir -p /etc/supervisor/conf.d /app/proxy /app/logs/access /app/logs/error
+    mkdir -p /etc/supervisor/conf.d /app/proxy /app/logs/access /app/logs/error /app/uploads
 
 COPY deployments/aio/Caddyfile /app/proxy/Caddyfile
 COPY deployments/aio/supervisor.conf /etc/supervisor/conf.d/supervisor.conf
 COPY deployments/aio/start.sh /app/start.sh
 RUN chmod +x /app/start.sh
 
-VOLUME ["/app/logs"]
+VOLUME ["/app/logs", "/app/uploads"]
 
 HEALTHCHECK --interval=30s --timeout=5s --start-period=30s --retries=3 \
   CMD curl -fsS http://127.0.0.1:2080/healthz >/dev/null || exit 1

@@ -26,6 +26,7 @@ x-backend-env: &backend-env
   CELERY_BROKER_URL: ${CELERY_BROKER_URL:-}
   CELERY_VISIBILITY_TIMEOUT: ${CELERY_VISIBILITY_TIMEOUT:-3600}
   STORAGE_MODE: ${STORAGE_MODE:-local}
+  LOCAL_STORAGE_ROOT: ${LOCAL_STORAGE_ROOT:-/code/uploads}
   USE_MINIO: ${USE_MINIO:-}
   AWS_REGION: ${AWS_REGION:-us-east-1}
   AWS_ACCESS_KEY_ID: ${AWS_ACCESS_KEY_ID:-${STORAGE_ACCESS_KEY:-dflow}}
@@ -73,12 +74,13 @@ services:
       args:
         DOCKER_BUILDKIT: 1
     restart: unless-stopped
-    command: ./bin/docker-entrypoint-api.sh
+#    command: ./bin/docker-entrypoint-api.sh
     environment:
       <<: *backend-env
       RUN_MIGRATIONS: ${RUN_MIGRATIONS:-1}
     volumes:
       - logs_api:/code/plane/logs
+      - local_uploads:/code/uploads
     depends_on:
       db:
         condition: service_healthy
@@ -103,6 +105,7 @@ services:
       CELERY_EMBED_BEAT: ${CELERY_EMBED_BEAT:-1}
     volumes:
       - logs_worker:/code/plane/logs
+      - local_uploads:/code/uploads
     depends_on:
       db:
         condition: service_healthy
@@ -193,5 +196,6 @@ volumes:
   pgdata:
   valkeydata:
   uploads:
+  local_uploads:
   logs_api:
   logs_worker:

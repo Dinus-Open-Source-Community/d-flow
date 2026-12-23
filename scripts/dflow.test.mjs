@@ -138,3 +138,13 @@ test("init supports proxy defaults and rejects invalid ports before writing file
   assert.match(read(".env"), /^APP_PORT=127\.0\.0\.1:8080$/m);
   assert.match(read(".env"), /^NUM_PROXIES=2$/m);
 });
+
+test("init --local-fs configures filesystem storage without the storage container profile", (t) => {
+  const { run, read } = fixture(t);
+  const res = run("", {}, ["dflow.sh", "init", "--app-url", "https://flow.example.org", "--local-fs"]);
+  assert.equal(res.status, 0, res.stderr);
+  assert.match(res.stdout, /Storage\s*:\s*local-fs/);
+  assert.match(read(".env"), /^STORAGE_MODE=local-fs$/m);
+  assert.match(read(".env"), /^COMPOSE_PROFILES=db,valkey$/m);
+  assert.match(read(".env"), /^STORAGE_SECRET_KEY=$/m);
+});

@@ -13,6 +13,7 @@ from django.http import HttpRequest
 from rest_framework.request import Request
 
 # Module imports
+from plane.ext.local_storage.storage import DOWNLOAD_ENDPOINT_PATH, UPLOAD_ENDPOINT_PATH
 from plane.utils.ip_address import get_client_ip
 from plane.utils.exception_logger import log_exception
 from plane.bgtasks.logger_task import process_logs
@@ -60,9 +61,12 @@ class RequestLoggerMiddleware:
 
         user_agent = request.META.get("HTTP_USER_AGENT", "")
 
+        # Avoid logging signed local-fs download tokens from query strings
+        logged_path = request.path if request.path == DOWNLOAD_ENDPOINT_PATH else request.get_full_path()
+
         # Log the request information
         api_logger.info(
-            f"{request.method} {request.get_full_path()} {response.status_code}",
+            f"{request.method} {logged_path} {response.status_code}",
             extra={
                 "path": request.path,
                 "method": request.method,
@@ -87,6 +91,13 @@ class APITokenLogMiddleware:
         self.get_response = get_response
 
     def __call__(self, request):
+        if (
+            request.method == "POST"
+            and request.path == UPLOAD_ENDPOINT_PATH
+            and (request.content_type or "").startswith("multipart/form-data")
+        ):
+            return self.get_response(request)
+
         request_body = request.body
         response = self.get_response(request)
         self.process_request(request, response, request_body)

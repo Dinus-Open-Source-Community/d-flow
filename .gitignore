@@ -53,6 +53,7 @@ venv
 *.pyc
 staticfiles
 mediafiles
+apps/api/uploads/
 .env
 .DS_Store
 logs/

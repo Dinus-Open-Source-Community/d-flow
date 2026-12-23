@@ -23,6 +23,7 @@ Usage:
   dflow.sh install                            Run the guided installer
   dflow.sh init [--app-url <url>] [--force]   Create .env with generated secrets
                 [--reverse-proxy] [--port <port>]  Bind to loopback behind your proxy
+                [--local-fs]                       Store uploads on local disk (skip Silo)
   dflow.sh up                                 Start DFlow (docker compose up -d)
   dflow.sh down                               Stop and remove containers
   dflow.sh restart                            Restart services
@@ -76,7 +77,7 @@ valid_port() {
 
 cmd_init() {
     local app_url="http://localhost:8080"
-    local force=false reverse_proxy=false upstream_port=""
+    local force=false reverse_proxy=false local_fs=false upstream_port=""
 
     while [ $# -gt 0 ]; do
         case "$1" in
@@ -86,6 +87,10 @@ cmd_init() {
                 ;;
             --reverse-proxy)
                 reverse_proxy=true
+                shift
+                ;;
+            --local-fs)
+                local_fs=true
                 shift
                 ;;
             --port)
@@ -146,7 +151,13 @@ EOF
     set_env_var "$ENV_FILE" "SECRET_KEY" "$(rand_lower 50)"
     set_env_var "$ENV_FILE" "LIVE_SERVER_SECRET_KEY" "$(rand_alnum 40)"
     set_env_var "$ENV_FILE" "POSTGRES_PASSWORD" "$(rand_alnum 24)"
-    set_env_var "$ENV_FILE" "STORAGE_SECRET_KEY" "$(rand_alnum 40)"
+    if $local_fs; then
+        set_env_var "$ENV_FILE" "STORAGE_MODE" "local-fs"
+        set_env_var "$ENV_FILE" "COMPOSE_PROFILES" "db,valkey"
+        set_env_var "$ENV_FILE" "STORAGE_SECRET_KEY" ""
+    else
+        set_env_var "$ENV_FILE" "STORAGE_SECRET_KEY" "$(rand_alnum 40)"
+    fi
 
     if $reverse_proxy; then
         set_env_var "$ENV_FILE" APP_PORT "127.0.0.1:$upstream_port"
@@ -157,12 +168,19 @@ EOF
     echo "Initialized $ENV_FILE:"
     echo "  Project : $project_name"
     echo "  APP_URL : $app_url"
+    if $local_fs; then
+        echo "  Storage : local-fs (shared Docker volume, no storage container)"
+    fi
     if $reverse_proxy; then
         echo "  Upstream: http://127.0.0.1:$upstream_port"
         echo "  Forward all paths, preserve Host and enable WebSocket upgrades for /live/."
         echo "  Manage HTTPS on your proxy. Verify the public URL after configuring it."
     fi
-    echo "  Secrets : generated (SECRET_KEY, LIVE_SERVER_SECRET_KEY, POSTGRES_PASSWORD, STORAGE_SECRET_KEY)"
+    if $local_fs; then
+        echo "  Secrets : generated (SECRET_KEY, LIVE_SERVER_SECRET_KEY, POSTGRES_PASSWORD)"
+    else
+        echo "  Secrets : generated (SECRET_KEY, LIVE_SERVER_SECRET_KEY, POSTGRES_PASSWORD, STORAGE_SECRET_KEY)"
+    fi
     echo ""
 }
 
@@ -184,12 +202,22 @@ cmd_backup() {
     fi
 
     local uploads_vol="${project_name}_uploads"
+    local local_uploads_vol="${project_name}_local_uploads"
+    local backed_up_storage=false
     if docker volume inspect "$uploads_vol" >/dev/null 2>&1; then
         echo "Backing up uploads volume (${uploads_vol})..."
         docker run --rm -v "${uploads_vol}:/data:ro" -v "$(cd "$backup_dir" && pwd):/backup" alpine \
             tar -czf /backup/uploads.tar.gz -C /data .
-    else
-        echo "Skipping bundled uploads backup (volume ${uploads_vol} not found)."
+        backed_up_storage=true
+    fi
+    if docker volume inspect "$local_uploads_vol" >/dev/null 2>&1; then
+        echo "Backing up local-fs uploads volume (${local_uploads_vol})..."
+        docker run --rm -v "${local_uploads_vol}:/data:ro" -v "$(cd "$backup_dir" && pwd):/backup" alpine \
+            tar -czf /backup/local_uploads.tar.gz -C /data .
+        backed_up_storage=true
+    fi
+    if [ "$backed_up_storage" = false ]; then
+        echo "Skipping bundled uploads backup (volumes ${uploads_vol} and ${local_uploads_vol} not found)."
     fi
 
     echo "Backup complete: ${backup_dir}"
@@ -224,6 +252,15 @@ cmd_restore() {
         docker run --rm -v "${uploads_vol}:/data" -v "$(cd "$backup_dir" && pwd):/backup:ro" alpine \
             sh -c 'rm -rf /data/* && tar -xzf /backup/uploads.tar.gz -C /data'
         echo "Uploads restored."
+    fi
+
+    if [ -f "${backup_dir}/local_uploads.tar.gz" ]; then
+        local local_uploads_vol="${project_name}_local_uploads"
+        echo "Restoring local-fs uploads volume (${local_uploads_vol})..."
+        docker volume create "$local_uploads_vol" >/dev/null
+        docker run --rm -v "${local_uploads_vol}:/data" -v "$(cd "$backup_dir" && pwd):/backup:ro" alpine \
+            sh -c 'rm -rf /data/* && tar -xzf /backup/local_uploads.tar.gz -C /data'
+        echo "Local-fs uploads restored."
     fi
 
     echo "Restore complete. Start DFlow with: docker compose up -d"

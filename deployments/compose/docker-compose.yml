@@ -31,8 +31,12 @@ x-backend-env: &backend-env
   CELERY_BROKER_REDIS_DB: ${CELERY_BROKER_REDIS_DB:-1}
   CELERY_BROKER_URL: ${CELERY_BROKER_URL:-}
   CELERY_VISIBILITY_TIMEOUT: ${CELERY_VISIBILITY_TIMEOUT:-3600}
-  # Object Storage (defaults to bundled Silo in `local` mode; set STORAGE_MODE=s3 for external S3/R2)
+  # Object Storage:
+  #   - `local` (default): bundled Silo S3 container (requires `storage` profile)
+  #   - `local-fs`: direct local filesystem volume shared by api & worker (no `storage` container)
+  #   - `s3`: external S3 / Cloudflare R2 / DigitalOcean Spaces
   STORAGE_MODE: ${STORAGE_MODE:-local}
+  LOCAL_STORAGE_ROOT: ${LOCAL_STORAGE_ROOT:-/code/uploads}
   USE_MINIO: ${USE_MINIO:-}
   AWS_REGION: ${AWS_REGION:-us-east-1}
   AWS_ACCESS_KEY_ID: ${AWS_ACCESS_KEY_ID:-${STORAGE_ACCESS_KEY:-dflow}}
@@ -79,6 +83,7 @@ services:
       RUN_MIGRATIONS: ${RUN_MIGRATIONS:-1}
     volumes:
       - logs_api:/code/plane/logs
+      - local_uploads:/code/uploads
     depends_on:
       db:
         condition: service_healthy
@@ -99,6 +104,7 @@ services:
       CELERY_EMBED_BEAT: ${CELERY_EMBED_BEAT:-1}
     volumes:
       - logs_worker:/code/plane/logs
+      - local_uploads:/code/uploads
     depends_on:
       db:
         condition: service_healthy
@@ -181,5 +187,6 @@ volumes:
   pgdata:
   valkeydata:
   uploads:
+  local_uploads:
   logs_api:
   logs_worker:

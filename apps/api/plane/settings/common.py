@@ -348,7 +348,13 @@ DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 # Email settings
 EMAIL_BACKEND = "django.core.mail.backends.smtp.EmailBackend"
 
+def _resolve_use_local_fs_storage() -> bool:
+    return os.environ.get("STORAGE_MODE", "").strip().lower() == "local-fs"
+
+
 def _resolve_use_minio() -> bool:
+    if _resolve_use_local_fs_storage():
+        return False
     raw = os.environ.get("USE_MINIO")
     if raw is not None and raw.strip() != "":
         return int(raw) == 1
@@ -359,11 +365,19 @@ def _resolve_use_minio() -> bool:
 
 
 # Storage Settings
+USE_LOCAL_FS_STORAGE = _resolve_use_local_fs_storage()
+LOCAL_STORAGE_ROOT = os.environ.get("LOCAL_STORAGE_ROOT", os.path.join(BASE_DIR, "uploads"))
 # Use Minio settings
 USE_MINIO = _resolve_use_minio()
 
 STORAGES = {"staticfiles": {"BACKEND": "whitenoise.storage.CompressedManifestStaticFilesStorage"}}
-STORAGES["default"] = {"BACKEND": "plane.settings.storage.S3Storage"}
+STORAGES["default"] = {
+    "BACKEND": (
+        "plane.ext.local_storage.storage.LocalFSStorage"
+        if USE_LOCAL_FS_STORAGE
+        else "plane.settings.storage.S3Storage"
+    )
+}
 # No fallback: when unset, boto3 resolves credentials through its default chain, as S3Storage does.
 AWS_ACCESS_KEY_ID = os.environ.get("AWS_ACCESS_KEY_ID")
 AWS_SECRET_ACCESS_KEY = os.environ.get("AWS_SECRET_ACCESS_KEY")

@@ -100,6 +100,24 @@ REDIS_URL=rediss://user:password@valkey.example.com:6379/0
 
 Celery automatically uses logical DB `1` derived from `REDIS_URL` (isolated from Django cache DB `0`).
 
+### Local Filesystem Storage (No `storage` Container)
+
+For single-VPS deployments that want to skip running the bundled Silo S3 container altogether, use `STORAGE_MODE=local-fs`. Uploads are persisted on a shared Docker volume (`local_uploads` mounted at `/code/uploads` on `api` and `worker`) and served through HMAC-signed expiring URLs (`/api/local-storage/*`).
+
+```sh
+./dflow.sh init --app-url https://dflow.example.com --local-fs
+./dflow.sh up
+```
+
+Or set it manually in `.env` (no `STORAGE_SECRET_KEY` required):
+
+```env
+COMPOSE_PROFILES=db,valkey
+STORAGE_MODE=local-fs
+```
+
+`./dflow.sh backup` and `./dflow.sh restore` automatically include the `local_uploads` volume (`local_uploads.tar.gz`).
+
 ### External S3 / Cloudflare R2 / DigitalOcean Spaces
 
 ```env
@@ -125,3 +143,7 @@ AWS_S3_ENDPOINT_URL=https://s3.ap-southeast-1.amazonaws.com
 ```
 
 Configure SMTP email and OAuth providers from the instance admin console at `/god-mode` after first boot.
+
+## Migrating from Plane Community Edition
+
+Moving an existing self-hosted Plane `v1.5.1` instance to DFlow? Follow the step-by-step migration guide in [docs/migrating-from-plane.md](../../docs/migrating-from-plane.md) covering PostgreSQL dump/restore, `SECRET_KEY` preservation, and object storage migration (`local` Silo, `local-fs`, and external S3).

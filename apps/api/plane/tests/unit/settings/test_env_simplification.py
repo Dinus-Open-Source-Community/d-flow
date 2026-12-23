@@ -62,16 +62,21 @@ class TestAppUrlDerivation:
 @pytest.mark.unit
 class TestStorageModeAndMinioSSLInference:
     @pytest.mark.parametrize(
-        "use_minio, storage_mode, expected",
+        "use_minio, storage_mode, expected_minio, expected_local_fs",
         [
-            (None, "local", True),
-            (None, "s3", False),
-            (None, None, False),
-            ("1", "s3", True),
-            ("0", "local", False),
+            (None, "local", True, False),
+            (None, "s3", False, False),
+            (None, None, False, False),
+            ("1", "s3", True, False),
+            ("0", "local", False, False),
+            (None, "local-fs", False, True),
+            ("0", "local-fs", False, True),
+            ("1", "local-fs", False, True),
         ],
     )
-    def test_storage_mode_resolution(self, monkeypatch, use_minio, storage_mode, expected):
+    def test_storage_mode_resolution(
+        self, monkeypatch, use_minio, storage_mode, expected_minio, expected_local_fs
+    ):
         if use_minio is None:
             monkeypatch.delenv("USE_MINIO", raising=False)
         else:
@@ -84,7 +89,14 @@ class TestStorageModeAndMinioSSLInference:
 
         settings = _load_common_settings()
 
-        assert settings.USE_MINIO is expected
+        assert settings.USE_MINIO is expected_minio
+        assert settings.USE_LOCAL_FS_STORAGE is expected_local_fs
+        expected_backend = (
+            "plane.ext.local_storage.storage.LocalFSStorage"
+            if expected_local_fs
+            else "plane.settings.storage.S3Storage"
+        )
+        assert settings.STORAGES["default"]["BACKEND"] == expected_backend
 
     @patch("plane.settings.storage.boto3")
     def test_minio_endpoint_infers_https_from_app_url_when_ssl_unset(self, mock_boto3, monkeypatch):

@@ -16,16 +16,22 @@ fi
 export APP_URL="${APP_URL:-${WEB_URL:-}}"
 export WEB_URL="${WEB_URL:-${APP_URL}}"
 
+export STORAGE_MODE="${STORAGE_MODE:-s3}"
+
 required_vars=(
     "APP_URL"
     "DATABASE_URL"
     "REDIS_URL"
     "SECRET_KEY"
     "LIVE_SERVER_SECRET_KEY"
-    "AWS_ACCESS_KEY_ID"
-    "AWS_SECRET_ACCESS_KEY"
-    "AWS_S3_BUCKET_NAME"
 )
+if [ "$STORAGE_MODE" != "local-fs" ]; then
+    required_vars+=(
+        "AWS_ACCESS_KEY_ID"
+        "AWS_SECRET_ACCESS_KEY"
+        "AWS_S3_BUCKET_NAME"
+    )
+fi
 
 missing=()
 for var in "${required_vars[@]}"; do
@@ -60,10 +66,15 @@ done
 # Derived defaults (never overwrite explicitly provided `-e` values)
 export DEBUG="${DEBUG:-0}"
 export GUNICORN_WORKERS="${GUNICORN_WORKERS:-2}"
-export STORAGE_MODE="${STORAGE_MODE:-s3}"
-export USE_MINIO="${USE_MINIO:-0}"
-export AWS_REGION="${AWS_REGION:-us-east-1}"
-export AWS_S3_ENDPOINT_URL="${AWS_S3_ENDPOINT_URL:-https://s3.${AWS_REGION}.amazonaws.com}"
+if [ "$STORAGE_MODE" = "local-fs" ]; then
+    export USE_MINIO="0"
+    export LOCAL_STORAGE_ROOT="${LOCAL_STORAGE_ROOT:-/app/uploads}"
+    mkdir -p "$LOCAL_STORAGE_ROOT"
+else
+    export USE_MINIO="${USE_MINIO:-0}"
+    export AWS_REGION="${AWS_REGION:-us-east-1}"
+    export AWS_S3_ENDPOINT_URL="${AWS_S3_ENDPOINT_URL:-https://s3.${AWS_REGION}.amazonaws.com}"
+fi
 export FILE_SIZE_LIMIT="${FILE_SIZE_LIMIT:-5242880}"
 export SITE_ADDRESS="${SITE_ADDRESS:-:80}"
 export TRUSTED_PROXIES="${TRUSTED_PROXIES:-private_ranges}"

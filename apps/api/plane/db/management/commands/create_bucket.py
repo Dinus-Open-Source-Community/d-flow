@@ -10,11 +10,22 @@ from botocore.exceptions import ClientError
 # Django imports
 from django.core.management import BaseCommand
 
+# Module imports
+from plane.ext.local_storage.storage import get_local_storage_root, is_local_fs_storage_enabled
+
 
 class Command(BaseCommand):
     help = "Create the default bucket for the instance"
 
     def handle(self, *args, **options):
+        if is_local_fs_storage_enabled():
+            storage_root = get_local_storage_root()
+            os.makedirs(storage_root, exist_ok=True)
+            self.stdout.write(
+                self.style.SUCCESS(f"Local filesystem storage enabled; ensured directory '{storage_root}' exists.")
+            )
+            return
+
         # Create a session using the credentials from Django settings
         try:
             s3_client = boto3.client(

@@ -21,6 +21,7 @@ from django.db.models import Prefetch, Q
 # Module imports
 from plane.app.permissions import ROLE
 from plane.db.models import ExporterHistory, Issue, IssueComment, IssueRelation, IssueSubscriber
+from plane.ext.local_storage.storage import LocalFSStorage, is_local_fs_storage_enabled
 from plane.utils.exception_logger import log_exception
 from plane.utils.porters.exporter import DataExporter
 from plane.utils.porters.serializers.issue import IssueExportSerializer
@@ -47,7 +48,21 @@ def upload_to_s3(zip_file: io.BytesIO, workspace_id: UUID, token_id: str, slug: 
     file_name = f"{workspace_id}/export-{slug}-{token_id}-{str(timezone.now().date())}.zip"
     expires_in = 7 * 24 * 60 * 60
 
-    if settings.USE_MINIO:
+    if is_local_fs_storage_enabled():
+        local_storage = LocalFSStorage()
+        uploaded = local_storage.upload_file(zip_file, file_name, content_type="application/zip")
+        presigned_url = (
+            local_storage.generate_presigned_url(
+                object_name=file_name,
+                expiration=expires_in,
+                disposition="attachment",
+                filename=f"export-{slug}-{token_id}-{str(timezone.now().date())}.zip",
+                content_type="application/zip",
+            )
+            if uploaded
+            else None
+        )
+    elif settings.USE_MINIO:
         upload_s3 = boto3.client(
             "s3",
             endpoint_url=settings.AWS_S3_ENDPOINT_URL,

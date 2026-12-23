@@ -30,6 +30,23 @@ docker run --name d-flow-aio -d \
 
 All environment variables passed via `-e` take effect directly — CORS origins, Secure cookies, and Celery broker DB `1` are derived automatically from `APP_URL` and `REDIS_URL`.
 
+### Using Local Filesystem Storage (No S3 Required)
+
+Pass `-e STORAGE_MODE=local-fs` and mount a persistent volume at `/app/uploads` to store uploads directly on disk without configuring any `AWS_*` credentials:
+
+```sh
+docker run --name d-flow-aio -d \
+  -p 8080:80 \
+  -v dflow_uploads:/app/uploads \
+  -e APP_URL=https://dflow.example.com \
+  -e DATABASE_URL=postgresql://user:pass@db-host:5432/dflow \
+  -e REDIS_URL=redis://valkey-host:6379/0 \
+  -e SECRET_KEY="$(openssl rand -hex 32)" \
+  -e LIVE_SERVER_SECRET_KEY="$(openssl rand -hex 32)" \
+  -e STORAGE_MODE=local-fs \
+  ghcr.io/akmmp241/d-flow-aio:latest
+```
+
 ## Optional Environment Variables
 
 | Variable           | Default          | Description                                                                                    |

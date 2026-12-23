@@ -15,6 +15,7 @@ from botocore.exceptions import ClientError
 from urllib.parse import quote
 
 # Module imports
+from plane.ext.local_storage.storage import is_local_fs_storage_enabled
 from plane.utils.exception_logger import log_exception
 from storages.backends.s3boto3 import S3Boto3Storage
 
@@ -23,6 +24,13 @@ class S3Storage(S3Boto3Storage):
     # FileField uploads send no canned ACL: an object keeps the bucket's default access
     # and is read through presigned URLs. Takes precedence over AWS_DEFAULT_ACL.
     default_acl = None
+
+    def __new__(cls, *args, **kwargs):
+        if cls is S3Storage and is_local_fs_storage_enabled():
+            from plane.ext.local_storage.storage import LocalFSStorage
+
+            return LocalFSStorage(*args, **kwargs)
+        return super().__new__(cls)
 
     def url(self, name, parameters=None, expire=None, http_method=None):
         return name
