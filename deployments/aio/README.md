@@ -25,7 +25,7 @@ docker run --name d-flow-aio -d \
   -e AWS_SECRET_ACCESS_KEY=your-secret-key \
   -e AWS_S3_BUCKET_NAME=dflow-uploads \
   -e AWS_S3_ENDPOINT_URL=https://s3.ap-southeast-1.amazonaws.com \
-  ghcr.io/akmmp241/d-flow-aio:latest
+  ghcr.io/dinus-open-source-community/d-flow-aio:latest
 ```
 
 All environment variables passed via `-e` take effect directly — CORS origins, Secure cookies, and Celery broker DB `1` are derived automatically from `APP_URL` and `REDIS_URL`.
@@ -44,7 +44,7 @@ docker run --name d-flow-aio -d \
   -e SECRET_KEY="$(openssl rand -hex 32)" \
   -e LIVE_SERVER_SECRET_KEY="$(openssl rand -hex 32)" \
   -e STORAGE_MODE=local-fs \
-  ghcr.io/akmmp241/d-flow-aio:latest
+  ghcr.io/dinus-open-source-community/d-flow-aio:latest
 ```
 
 ## Optional Environment Variables
@@ -65,5 +65,5 @@ From the repository root (after building or pulling the 4 component images):
 ```sh
 docker build -f deployments/aio/Dockerfile \
   --build-arg DFLOW_VERSION=latest \
-  -t ghcr.io/akmmp241/d-flow-aio:latest .
+  -t ghcr.io/dinus-open-source-community/d-flow-aio:latest .
 ```

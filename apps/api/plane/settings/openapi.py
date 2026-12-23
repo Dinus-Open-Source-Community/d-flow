@@ -16,16 +16,16 @@ SPECTACULAR_SETTINGS = {
     "DESCRIPTION": (
         "The DFlow REST API\n\n"
         "Visit the repository and documentation at "
-        "[github.com/akmmp241/d-flow](https://github.com/akmmp241/d-flow)."
+        "[github.com/Dinus-Open-Source-Community/d-flow](https://github.com/Dinus-Open-Source-Community/d-flow)."
     ),
     "CONTACT": {
         "name": "Doscom (Dinus Open Source Community)",
-        "url": "https://github.com/akmmp241/d-flow",
+        "url": "https://github.com/Dinus-Open-Source-Community/d-flow",
     },
     "VERSION": "1.5.1",
     "LICENSE": {
         "name": "GNU AGPLv3",
-        "url": "https://github.com/akmmp241/d-flow/blob/preview/LICENSE.txt",
+        "url": "https://github.com/Dinus-Open-Source-Community/d-flow/blob/preview/LICENSE.txt",
     },
     # ========================================================================
     # Schema Generation Settings

@@ -1,6 +1,6 @@
 <p align="center">
   <a href="./LICENSE.txt"><img src="https://img.shields.io/badge/license-AGPL--3.0-blue.svg" alt="License: AGPL-3.0" /></a>
-  <a href="https://github.com/akmmp241/d-flow/issues"><img src="https://img.shields.io/badge/contributions-welcome-brightgreen.svg" alt="Contributions welcome" /></a>
+  <a href="https://github.com/Dinus-Open-Source-Community/d-flow/issues"><img src="https://img.shields.io/badge/contributions-welcome-brightgreen.svg" alt="Contributions welcome" /></a>
 </p>
 
 # DFlow
@@ -41,7 +41,7 @@ Run the interactive installer in a new directory with Bash, curl and Docker Comp
 
 ```sh
 mkdir d-flow && cd d-flow
-curl -fsSLO https://raw.githubusercontent.com/akmmp241/d-flow/preview/scripts/dflow.sh
+curl -fsSLO https://raw.githubusercontent.com/Dinus-Open-Source-Community/d-flow/preview/scripts/dflow.sh
 chmod +x dflow.sh
 ./dflow.sh
 ```
@@ -65,7 +65,7 @@ chmod +x dflow.sh
 Clone the repository and prepare the single root `.env` + workspace dependencies:
 
 ```sh
-git clone https://github.com/akmmp241/d-flow.git
+git clone https://github.com/Dinus-Open-Source-Community/d-flow.git
 cd d-flow
 ./setup.sh
 ```
@@ -100,13 +100,13 @@ auditable, and tracks every edit to upstream-owned files in a core-touch ledger.
 
 For Plane itself, Plane Cloud, or upstream documentation, visit the
 [Plane repository](https://github.com/makeplane/plane). Issues caused by DFlow should
-be reported to [DFlow Issues](https://github.com/akmmp241/d-flow/issues) rather than
+be reported to [DFlow Issues](https://github.com/Dinus-Open-Source-Community/d-flow/issues) rather than
 upstream Plane.
 
 ## Participate
 
 - Read [CONTRIBUTING.md](CONTRIBUTING.md) before opening an issue or pull request.
-- Report bugs and propose features in [DFlow Issues](https://github.com/akmmp241/d-flow/issues).
+- Report bugs and propose features in [DFlow Issues](https://github.com/Dinus-Open-Source-Community/d-flow/issues).
 - Report security vulnerabilities privately according to [SECURITY.md](SECURITY.md).
 - Follow the [Code of Conduct](CODE_OF_CONDUCT.md) in all project spaces.
 

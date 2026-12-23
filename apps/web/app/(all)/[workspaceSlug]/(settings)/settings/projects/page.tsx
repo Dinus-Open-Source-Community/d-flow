@@ -35,7 +35,7 @@ function ProjectSettingsPage() {
           variant="secondary"
           size="sm"
           stretch="auto"
-          render={<Link href="https://github.com/akmmp241/d-flow#readme" target="_blank" />}
+          render={<Link href="https://github.com/Dinus-Open-Source-Community/d-flow#readme" target="_blank" />}
         >
           Learn more about projects
         </ButtonElement>

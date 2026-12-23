@@ -9,12 +9,12 @@ export function MaintenanceMessage() {
     {
       key: "issues",
       label: "DFlow Issues",
-      value: "https://github.com/akmmp241/d-flow/issues",
+      value: "https://github.com/Dinus-Open-Source-Community/d-flow/issues",
     },
     {
       key: "source",
       label: "Source Code (AGPL-3.0)",
-      value: "https://github.com/akmmp241/d-flow",
+      value: "https://github.com/Dinus-Open-Source-Community/d-flow",
     },
   ];
 

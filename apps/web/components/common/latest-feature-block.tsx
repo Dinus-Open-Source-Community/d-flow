@@ -20,7 +20,11 @@ export function LatestFeatureBlock() {
         <ThoughtsOutline className="mx-3 mr-2 h-7 w-7" />
         <p className="text-left text-body-xs-regular text-primary">
           Pages gets a facelift! Write anything and use AI to help you start.{" "}
-          <Link href="https://github.com/akmmp241/d-flow/releases" target="_blank" rel="noopener noreferrer">
+          <Link
+            href="https://github.com/Dinus-Open-Source-Community/d-flow/releases"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
             <span className="text-body-xs-medium underline hover:cursor-pointer">Learn more</span>
           </Link>
         </p>

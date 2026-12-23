@@ -138,7 +138,7 @@ export function InstanceAIForm(props: IInstanceAIForm) {
             If you have a preferred AI models vendor, please open an issue on{" "}
             <a
               className="font-medium underline"
-              href="https://github.com/akmmp241/d-flow/issues"
+              href="https://github.com/Dinus-Open-Source-Community/d-flow/issues"
               target="_blank"
               rel="noopener noreferrer"
             >

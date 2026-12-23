@@ -4,7 +4,7 @@
  * See the LICENSE file for details.
  */
 
-const DFLOW_REPO_URL = "https://github.com/akmmp241/d-flow";
+const DFLOW_REPO_URL = "https://github.com/Dinus-Open-Source-Community/d-flow";
 
 type TPoweredBy = {
   disabled?: boolean;

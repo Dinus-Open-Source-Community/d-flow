@@ -4,7 +4,7 @@
  * See the LICENSE file for details.
  */
 
-const DFLOW_DOCS_URL = "https://github.com/akmmp241/d-flow#readme";
+const DFLOW_DOCS_URL = "https://github.com/Dinus-Open-Source-Community/d-flow#readme";
 
 /** Help-center pages that settings headings link to with a "Docs" button. */
 export const SETTINGS_DOCS_URLS = {

@@ -11,11 +11,11 @@ import { DialogActions, DialogInfo } from "@makeplane/propel/components/dialog";
 import { Icon } from "@makeplane/propel/components/icon";
 import { Github } from "@makeplane/propel/icons";
 
-const DFLOW_REPO_URL = "https://github.com/akmmp241/d-flow";
-const DFLOW_DOCS_URL = "https://github.com/akmmp241/d-flow#readme";
-const DFLOW_RELEASES_URL = "https://github.com/akmmp241/d-flow/releases";
-const DFLOW_ISSUES_URL = "https://github.com/akmmp241/d-flow/issues";
-const DFLOW_LICENSE_URL = "https://github.com/akmmp241/d-flow/blob/preview/LICENSE.txt";
+const DFLOW_REPO_URL = "https://github.com/Dinus-Open-Source-Community/d-flow";
+const DFLOW_DOCS_URL = "https://github.com/Dinus-Open-Source-Community/d-flow#readme";
+const DFLOW_RELEASES_URL = "https://github.com/Dinus-Open-Source-Community/d-flow/releases";
+const DFLOW_ISSUES_URL = "https://github.com/Dinus-Open-Source-Community/d-flow/issues";
+const DFLOW_LICENSE_URL = "https://github.com/Dinus-Open-Source-Community/d-flow/blob/preview/LICENSE.txt";
 
 export function ProductUpdatesFooter() {
   const { t } = useTranslation();

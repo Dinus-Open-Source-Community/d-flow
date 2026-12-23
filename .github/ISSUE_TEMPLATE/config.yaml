@@ -1,7 +1,7 @@
 blank_issues_enabled: false
 contact_links:
   - name: Report a security vulnerability
-    url: https://github.com/akmmp241/d-flow/security/advisories/new
+    url: https://github.com/Dinus-Open-Source-Community/d-flow/security/advisories/new
     about: Report security issues privately instead of opening a public issue.
   - name: Upstream Plane
     url: https://github.com/makeplane/plane/issues

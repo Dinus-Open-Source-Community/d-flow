@@ -66,7 +66,7 @@ export const meta: Route.MetaFunction = () => [
   { name: "description", content: APP_DESCRIPTION },
   { property: "og:title", content: APP_TITLE },
   { property: "og:description", content: APP_DESCRIPTION },
-  { property: "og:url", content: "https://github.com/akmmp241/d-flow" },
+  { property: "og:url", content: "https://github.com/Dinus-Open-Source-Community/d-flow" },
   {
     name: "keywords",
     content:

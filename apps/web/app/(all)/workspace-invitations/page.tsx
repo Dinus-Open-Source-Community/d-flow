@@ -138,14 +138,14 @@ function WorkspaceInvitationPage() {
                     <AnchorButton
                       variant="secondary"
                       size="md"
-                      href="https://github.com/akmmp241/d-flow"
+                      href="https://github.com/Dinus-Open-Source-Community/d-flow"
                       external
                       label="View DFlow on GitHub"
                     />
                     <AnchorButton
                       variant="secondary"
                       size="md"
-                      href="https://github.com/akmmp241/d-flow/issues"
+                      href="https://github.com/Dinus-Open-Source-Community/d-flow/issues"
                       external
                       label="Report an issue"
                     />

@@ -7,7 +7,7 @@ FROM python:3.12.12-alpine AS backend
 ENV PYTHONDONTWRITEBYTECODE=1
 ENV PYTHONUNBUFFERED=1
 ENV PIP_DISABLE_PIP_VERSION_CHECK=1
-ENV INSTANCE_CHANGELOG_URL=https://github.com/akmmp241/d-flow/releases
+ENV INSTANCE_CHANGELOG_URL=https://github.com/Dinus-Open-Source-Community/d-flow/releases
 # Install into the image's Python (/usr/local), not /code/.venv: the compose
 # files bind-mount the source over /code, which would hide an in-tree venv.
 ENV UV_PROJECT_ENVIRONMENT=/usr/local

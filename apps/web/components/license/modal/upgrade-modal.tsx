@@ -18,9 +18,9 @@ import { Icon } from "@makeplane/propel/components/icon";
 import { Github, PagesOutline } from "@makeplane/propel/icons";
 import packageJson from "package.json";
 
-const DFLOW_REPO_URL = "https://github.com/akmmp241/d-flow";
-const DFLOW_LICENSE_URL = "https://github.com/akmmp241/d-flow/blob/preview/LICENSE.txt";
-const DFLOW_FORK_GUIDE_URL = "https://github.com/akmmp241/d-flow/blob/preview/FORK.md";
+const DFLOW_REPO_URL = "https://github.com/Dinus-Open-Source-Community/d-flow";
+const DFLOW_LICENSE_URL = "https://github.com/Dinus-Open-Source-Community/d-flow/blob/preview/LICENSE.txt";
+const DFLOW_FORK_GUIDE_URL = "https://github.com/Dinus-Open-Source-Community/d-flow/blob/preview/FORK.md";
 
 export type PaidPlanUpgradeModalProps = {
   isOpen: boolean;
@@ -69,7 +69,7 @@ export const PaidPlanUpgradeModal = observer(function PaidPlanUpgradeModal(props
                     rel="noopener noreferrer"
                     className="font-medium text-accent-primary hover:underline"
                   >
-                    github.com/akmmp241/d-flow
+                    github.com/Dinus-Open-Source-Community/d-flow
                   </a>
                   .
                 </p>

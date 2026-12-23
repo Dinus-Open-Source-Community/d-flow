@@ -20,7 +20,7 @@ function ErrorPage() {
           <p className="mx-auto text-body-xs-regular text-secondary md:w-1/2">
             An unexpected error occurred in DFlow Space. Try refreshing the page, or report the problem on{" "}
             <a
-              href="https://github.com/akmmp241/d-flow/issues"
+              href="https://github.com/Dinus-Open-Source-Community/d-flow/issues"
               target="_blank"
               className="text-accent-primary"
               rel="noopener noreferrer"

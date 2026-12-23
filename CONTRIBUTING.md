@@ -7,7 +7,7 @@ or its fork-specific behavior.
 
 ## Before opening an issue
 
-Search [existing DFlow issues](https://github.com/akmmp241/d-flow/issues) first. For a
+Search [existing DFlow issues](https://github.com/Dinus-Open-Source-Community/d-flow/issues) first. For a
 bug report, include:
 
 - the branch or commit you tested;
@@ -16,7 +16,7 @@ bug report, include:
 - expected and actual behavior;
 - relevant logs or screenshots with secrets removed.
 
-Use [GitHub Private Vulnerability Reporting](https://github.com/akmmp241/d-flow/security/advisories/new)
+Use [GitHub Private Vulnerability Reporting](https://github.com/Dinus-Open-Source-Community/d-flow/security/advisories/new)
 instead of a public issue for security vulnerabilities. See [SECURITY.md](SECURITY.md).
 
 If the behavior reproduces on an unmodified Plane build and does not involve DFlow,
@@ -36,7 +36,7 @@ uncertain, open a DFlow issue and explain what you tested.
 Set up the repository:
 
 ```sh
-git clone https://github.com/akmmp241/d-flow.git
+git clone https://github.com/Dinus-Open-Source-Community/d-flow.git
 cd d-flow
 ./setup.sh
 ```

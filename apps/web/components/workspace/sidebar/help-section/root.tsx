@@ -19,10 +19,10 @@ import { PlaneVersionNumber } from "@/components/global/version-number";
 // hooks
 import { usePowerK } from "@/hooks/store/use-power-k";
 
-const DFLOW_DOCS_URL = "https://github.com/akmmp241/d-flow#readme";
-const DFLOW_REPO_URL = "https://github.com/akmmp241/d-flow";
-const DFLOW_LICENSE_URL = "https://github.com/akmmp241/d-flow/blob/preview/LICENSE.txt";
-const DFLOW_ISSUES_URL = "https://github.com/akmmp241/d-flow/issues";
+const DFLOW_DOCS_URL = "https://github.com/Dinus-Open-Source-Community/d-flow#readme";
+const DFLOW_REPO_URL = "https://github.com/Dinus-Open-Source-Community/d-flow";
+const DFLOW_LICENSE_URL = "https://github.com/Dinus-Open-Source-Community/d-flow/blob/preview/LICENSE.txt";
+const DFLOW_ISSUES_URL = "https://github.com/Dinus-Open-Source-Community/d-flow/issues";
 
 export const HelpMenuRoot = observer(function HelpMenuRoot() {
   // store hooks

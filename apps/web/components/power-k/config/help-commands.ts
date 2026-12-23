@@ -37,7 +37,7 @@ export const usePowerKHelpCommands = (): TPowerKCommandConfig[] => {
       i18n_title: "power_k.help_actions.open_plane_documentation",
       icon: DocumentationOutline,
       action: () => {
-        window.open("https://github.com/akmmp241/d-flow#readme", "_blank", "noopener,noreferrer");
+        window.open("https://github.com/Dinus-Open-Source-Community/d-flow#readme", "_blank", "noopener,noreferrer");
       },
       isEnabled: () => true,
       isVisible: () => true,
@@ -50,7 +50,7 @@ export const usePowerKHelpCommands = (): TPowerKCommandConfig[] => {
       i18n_title: "power_k.help_actions.join_forum",
       icon: ChatOutline,
       action: () => {
-        window.open("https://github.com/akmmp241/d-flow/issues", "_blank", "noopener,noreferrer");
+        window.open("https://github.com/Dinus-Open-Source-Community/d-flow/issues", "_blank", "noopener,noreferrer");
       },
       isEnabled: () => true,
       isVisible: () => true,
@@ -63,7 +63,11 @@ export const usePowerKHelpCommands = (): TPowerKCommandConfig[] => {
       i18n_title: "power_k.help_actions.report_bug",
       icon: Github,
       action: () => {
-        window.open("https://github.com/akmmp241/d-flow/issues/new/choose", "_blank", "noopener,noreferrer");
+        window.open(
+          "https://github.com/Dinus-Open-Source-Community/d-flow/issues/new/choose",
+          "_blank",
+          "noopener,noreferrer"
+        );
       },
       isEnabled: () => true,
       isVisible: () => true,

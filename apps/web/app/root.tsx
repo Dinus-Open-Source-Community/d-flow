@@ -93,7 +93,7 @@ export const meta: Route.MetaFunction = () => [
     property: "og:description",
     content: "Simplicity-first, self-hosted project management by Doscom (Dinus Open Source Community).",
   },
-  { property: "og:url", content: "https://github.com/akmmp241/d-flow" },
+  { property: "og:url", content: "https://github.com/Dinus-Open-Source-Community/d-flow" },
   { property: "og:image", content: ogImage },
   { property: "og:image:width", content: "1200" },
   { property: "og:image:height", content: "630" },

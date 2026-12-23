@@ -24,10 +24,10 @@ export const WEB_BASE_URL = process.env.VITE_WEB_BASE_URL || "";
 export const WEB_BASE_PATH = process.env.VITE_WEB_BASE_PATH || "";
 export const WEB_URL = encodeURI(`${WEB_BASE_URL}${WEB_BASE_PATH}`);
 // DFlow project website url
-export const WEBSITE_URL = process.env.VITE_WEBSITE_URL || "https://github.com/akmmp241/d-flow";
+export const WEBSITE_URL = process.env.VITE_WEBSITE_URL || "https://github.com/Dinus-Open-Source-Community/d-flow";
 // support email (opt-in by instance operator)
 export const SUPPORT_EMAIL = process.env.VITE_SUPPORT_EMAIL || "";
 // project links (kept under existing export names for upstream merge compatibility)
-export const MARKETING_PRICING_PAGE_LINK = "https://github.com/akmmp241/d-flow";
-export const MARKETING_CONTACT_US_PAGE_LINK = "https://github.com/akmmp241/d-flow/issues";
-export const MARKETING_PLANE_ONE_PAGE_LINK = "https://github.com/akmmp241/d-flow";
+export const MARKETING_PRICING_PAGE_LINK = "https://github.com/Dinus-Open-Source-Community/d-flow";
+export const MARKETING_CONTACT_US_PAGE_LINK = "https://github.com/Dinus-Open-Source-Community/d-flow/issues";
+export const MARKETING_PLANE_ONE_PAGE_LINK = "https://github.com/Dinus-Open-Source-Community/d-flow";

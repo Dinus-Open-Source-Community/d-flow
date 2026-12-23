@@ -5,7 +5,7 @@
 
 # DFlow development setup script
 # Creates the single root .env with generated random secrets and installs workspace dependencies.
-# https://github.com/akmmp241/d-flow
+# https://github.com/Dinus-Open-Source-Community/d-flow
 
 set -euo pipefail
 

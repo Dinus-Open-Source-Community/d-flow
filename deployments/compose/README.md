@@ -1,6 +1,6 @@
 # DFlow — Self-Hosting with Docker Compose
 
-DFlow runs with **8 containers** (5 application services + 3 optional bundled infrastructure services) using **4 prebuilt images** from GitHub Container Registry (`ghcr.io/akmmp241`).
+DFlow runs with **8 containers** (5 application services + 3 optional bundled infrastructure services) using **4 prebuilt images** from GitHub Container Registry (`ghcr.io/dinus-open-source-community`).
 
 ## Quick Start
 
@@ -8,7 +8,7 @@ Use Bash, curl and Docker with the Compose plugin. Start in a dedicated director
 
 ```sh
 mkdir d-flow && cd d-flow
-curl -fsSLO https://raw.githubusercontent.com/akmmp241/d-flow/preview/scripts/dflow.sh
+curl -fsSLO https://raw.githubusercontent.com/Dinus-Open-Source-Community/d-flow/preview/scripts/dflow.sh
 chmod +x dflow.sh
 ./dflow.sh
 ```

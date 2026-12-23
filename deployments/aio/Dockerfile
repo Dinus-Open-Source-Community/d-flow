@@ -7,7 +7,7 @@
 # Space SSR, and Live collab) into a single container using external PostgreSQL,
 # Valkey/Redis, and S3-compatible object storage.
 
-ARG IMAGE_REGISTRY=ghcr.io/akmmp241
+ARG IMAGE_REGISTRY=ghcr.io/dinus-open-source-community
 ARG DFLOW_VERSION=latest
 
 FROM node:22-alpine AS node

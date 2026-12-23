@@ -314,7 +314,7 @@ check_requirements() {
 
 fetch_manifest() {
     local file=$1 tmp
-    local base="https://raw.githubusercontent.com/akmmp241/d-flow/preview/deployments/compose"
+    local base="https://raw.githubusercontent.com/Dinus-Open-Source-Community/d-flow/preview/deployments/compose"
     if [[ -f $file ]]; then return; fi
     tmp=$(mktemp "./${file}.XXXXXX")
     if ! curl -fsSL --retry 2 "$base/$file" -o "$tmp" || [[ ! -s $tmp ]]; then

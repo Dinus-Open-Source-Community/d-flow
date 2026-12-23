@@ -21,22 +21,22 @@ import { useInstance, useTheme } from "@/hooks/store";
 const helpOptions = [
   {
     name: "Documentation",
-    href: "https://github.com/akmmp241/d-flow#readme",
+    href: "https://github.com/Dinus-Open-Source-Community/d-flow#readme",
     Icon: PagesOutline,
   },
   {
     name: "Source Code (AGPL-3.0)",
-    href: "https://github.com/akmmp241/d-flow",
+    href: "https://github.com/Dinus-Open-Source-Community/d-flow",
     Icon: Github,
   },
   {
     name: "License (AGPL-3.0)",
-    href: "https://github.com/akmmp241/d-flow/blob/preview/LICENSE.txt",
+    href: "https://github.com/Dinus-Open-Source-Community/d-flow/blob/preview/LICENSE.txt",
     Icon: PagesOutline,
   },
   {
     name: "Report a bug",
-    href: "https://github.com/akmmp241/d-flow/issues/new/choose",
+    href: "https://github.com/Dinus-Open-Source-Community/d-flow/issues/new/choose",
     Icon: Github,
   },
 ];

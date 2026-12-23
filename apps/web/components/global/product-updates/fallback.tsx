@@ -14,7 +14,7 @@ type TProductUpdatesFallbackProps = {
 export function ProductUpdatesFallback(props: TProductUpdatesFallbackProps) {
   const { description } = props;
   // derived values
-  const changelogUrl = "https://github.com/akmmp241/d-flow/releases";
+  const changelogUrl = "https://github.com/Dinus-Open-Source-Community/d-flow/releases";
 
   return (
     <div className="py-8">

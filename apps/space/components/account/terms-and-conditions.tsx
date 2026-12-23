@@ -9,8 +9,8 @@ type Props = {
 };
 
 const LEGAL_LINKS = {
-  license: "https://github.com/akmmp241/d-flow/blob/preview/LICENSE.txt",
-  sourceCode: "https://github.com/akmmp241/d-flow",
+  license: "https://github.com/Dinus-Open-Source-Community/d-flow/blob/preview/LICENSE.txt",
+  sourceCode: "https://github.com/Dinus-Open-Source-Community/d-flow",
 } as const;
 
 export function TermsAndConditions(props: Props) {

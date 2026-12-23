@@ -54,7 +54,7 @@ x-backend-env: &backend-env
 
 services:
   web:
-    image: ${IMAGE_REGISTRY:-ghcr.io/akmmp241}/d-flow-web:${DFLOW_VERSION:-latest}
+    image: ${IMAGE_REGISTRY:-ghcr.io/dinus-open-source-community}/d-flow-web:${DFLOW_VERSION:-latest}
     restart: unless-stopped
     environment:
       SITE_ADDRESS: ${SITE_ADDRESS:-:80}
@@ -75,7 +75,7 @@ services:
         condition: service_started
 
   api:
-    image: ${IMAGE_REGISTRY:-ghcr.io/akmmp241}/d-flow-api:${DFLOW_VERSION:-latest}
+    image: ${IMAGE_REGISTRY:-ghcr.io/dinus-open-source-community}/d-flow-api:${DFLOW_VERSION:-latest}
     restart: unless-stopped
     command: ./bin/docker-entrypoint-api.sh
     environment:
@@ -96,7 +96,7 @@ services:
         required: false
 
   worker:
-    image: ${IMAGE_REGISTRY:-ghcr.io/akmmp241}/d-flow-api:${DFLOW_VERSION:-latest}
+    image: ${IMAGE_REGISTRY:-ghcr.io/dinus-open-source-community}/d-flow-api:${DFLOW_VERSION:-latest}
     restart: unless-stopped
     command: ./bin/docker-entrypoint-worker.sh
     environment:
@@ -116,14 +116,14 @@ services:
         condition: service_started
 
   space:
-    image: ${IMAGE_REGISTRY:-ghcr.io/akmmp241}/d-flow-space:${DFLOW_VERSION:-latest}
+    image: ${IMAGE_REGISTRY:-ghcr.io/dinus-open-source-community}/d-flow-space:${DFLOW_VERSION:-latest}
     restart: unless-stopped
     depends_on:
       api:
         condition: service_started
 
   live:
-    image: ${IMAGE_REGISTRY:-ghcr.io/akmmp241}/d-flow-live:${DFLOW_VERSION:-latest}
+    image: ${IMAGE_REGISTRY:-ghcr.io/dinus-open-source-community}/d-flow-live:${DFLOW_VERSION:-latest}
     restart: unless-stopped
     stop_grace_period: 30s
     environment:

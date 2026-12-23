@@ -116,7 +116,7 @@ export const PLANE_COMMUNITY_PRODUCTS: Record<string, IPaymentProduct> = {
 /**
  * URL for contacting maintainers / project repository
  */
-export const TALK_TO_SALES_URL = "https://github.com/akmmp241/d-flow";
+export const TALK_TO_SALES_URL = "https://github.com/Dinus-Open-Source-Community/d-flow";
 
 /**
  * Mapping of subscription types to their respective redirection URLs based on billing frequency

@@ -61,7 +61,7 @@ representative at an online or offline event.
 ## Enforcement
 
 To report abusive, harassing, or otherwise unacceptable behavior, open a
-[GitHub issue](https://github.com/akmmp241/d-flow/issues) requesting maintainer
+[GitHub issue](https://github.com/Dinus-Open-Source-Community/d-flow/issues) requesting maintainer
 contact. Do not include sensitive incident details in the public issue. Reports
 will be reviewed and handled as promptly and fairly as the project can provide.
 

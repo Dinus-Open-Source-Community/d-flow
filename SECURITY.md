@@ -7,7 +7,7 @@ Plane's security contact unless the issue has also been confirmed in upstream Pl
 ## Reporting a vulnerability
 
 Report security vulnerabilities privately through
-[GitHub Private Vulnerability Reporting](https://github.com/akmmp241/d-flow/security/advisories/new).
+[GitHub Private Vulnerability Reporting](https://github.com/Dinus-Open-Source-Community/d-flow/security/advisories/new).
 Do not open a public issue or pull request for security vulnerabilities.
 
 Include the affected branch or commit, impact, minimal reproduction steps, and any
